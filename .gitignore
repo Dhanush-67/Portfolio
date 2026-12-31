@@ -1,0 +1,7 @@
+.superpowers/
+Design-Preview.html
+docs/superpowers/
+.vercel/
+.env*
+.DS_Store
+node_modules/

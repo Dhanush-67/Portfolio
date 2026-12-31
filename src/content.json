@@ -1,0 +1,258 @@
+{
+  "experience": [
+    {
+      "name": "Clearway Construction Inc.",
+      "subtitle": "Software Developer Co-op | September 2026 - December 2026",
+      "description": "At Clearway, I contributed to a production ERP platform supporting internal construction operations. My work spanned backend architecture, application security, performance optimization, automated reporting and test infrastructure, with a focus on making business-critical software more reliable and maintainable.",
+      "details": [
+        [
+          "Asynchronous document processing",
+          "Engineered a Celery and Redis task-processing pipeline with persistent messages and late acknowledgments, moving PDF generation outside the HTTP request lifecycle and expanding supported export ranges from 31 to 90 days."
+        ],
+        [
+          "Authorization architecture",
+          "Migrated more than 15 ERP modules from hardcoded role checks to granular page- and action-level permissions. Addressed object-level authorization gaps in 23 APIs and implemented a concurrency-safe permission-copy workflow using atomic transactions, row-level locks, stale-preview checks and audit logging, backed by 88 automated tests."
+        ],
+        [
+          "Automated reporting",
+          "Developed a scheduled reporting pipeline using Django, WeasyPrint, Docker and Postmark to replace manual weekly reporting workflows. Validated generated output against 16 weeks of production data."
+        ],
+        [
+          "Performance and maintainability",
+          "Eliminated N+1 queries in three Sentry-flagged Django APIs through eager loading and filtered prefetching. Reduced duplicated frontend code by more than 900 lines through reusable React components and hooks, and decomposed a large component into modular files."
+        ],
+        [
+          "Engineering quality",
+          "Built Vitest and Playwright testing infrastructure integrated with GitHub Actions, enabling end-to-end checks against a live Django, PostgreSQL and Vite stack on pull requests."
+        ]
+      ],
+      "stack": [
+        "Python",
+        "Django REST Framework",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "Celery",
+        "Redis",
+        "Docker",
+        "WeasyPrint",
+        "Postmark",
+        "Vitest",
+        "Playwright",
+        "GitHub Actions",
+        "Sentry"
+      ]
+    },
+    {
+      "name": "Savi Finance",
+      "subtitle": "Software Developer Intern | May 2026 - August 2026",
+      "description": "At Savi Finance, I helped build a modern financial planning platform, contributing to production web and mobile experiences across a shared Nx monorepo. I worked across application architecture, API integration, financial forecasting, AI-powered interfaces and reusable design-system components.",
+      "details": [
+        [
+          "Offline-first mobile architecture",
+          "Contributed to the design of an offline-first React Native application, defining service boundaries, state-management conventions, cache invalidation strategies and local storage patterns to support future synchronization."
+        ],
+        [
+          "Financial forecasting",
+          "Built and documented forecasting functionality across shared API-definition and business-logic packages, integrating GraphQL resolvers, updating data models and improving package boundaries."
+        ],
+        [
+          "Personalized dashboards",
+          "Developed customizable financial forecasting dashboards with drag-and-drop widgets and persistent user preferences, allowing users to tailor their workspace across sessions."
+        ],
+        [
+          "AI-powered product experiences",
+          "Developed responsive AI assistant interfaces with reusable chat components, suggested prompts and voice-input controls. Built interactive onboarding tutorials with persistent progress and modular navigation."
+        ],
+        [
+          "Shared engineering foundations",
+          "Expanded reusable UI components and Storybook documentation, contributed unit and hermetic RPC tests, and improved Vite/Nx configuration and Vercel preview workflows."
+        ]
+      ],
+      "stack": [
+        "React",
+        "React Native",
+        "TypeScript",
+        "Nx",
+        "GraphQL",
+        "Zustand",
+        "Framer Motion",
+        "Storybook",
+        "Vitest",
+        "Vite",
+        "Vercel"
+      ]
+    }
+  ],
+  "featured": [
+    {
+      "name": "Distributed Transaction System",
+      "subtitle": "Distributed systems / Backend engineering / Cloud infrastructure",
+      "description": "A distributed order-processing platform designed to remain consistent when individual services fail. The system coordinates inventory reservations, payments and order state across independently deployable microservices, combining reliable asynchronous messaging with automated recovery to handle the uncertainty of distributed transactions.",
+      "details": [
+        [
+          "Service architecture",
+          "Designed three FastAPI microservices for orders, payments and inventory, each with its own PostgreSQL database and versioned Alembic migrations."
+        ],
+        [
+          "Distributed consistency",
+          "Implemented Saga orchestration, idempotent operations and compensating transactions to recover from partial failures, including uncertain payment outcomes and failed downstream operations."
+        ],
+        [
+          "Reliable messaging",
+          "Built a RabbitMQ-based recovery pipeline using the transactional outbox pattern, publisher confirmations, delayed retries and dead-letter queues to prevent lost recovery work and safely handle duplicate delivery."
+        ],
+        [
+          "Delivery and testing",
+          "Containerized the APIs, recovery worker and outbox publisher with Docker Compose. Automated unit and integration testing through GitHub Actions, including failure-recovery scenarios."
+        ],
+        [
+          "Cloud deployment",
+          "Deployed containerized services on AWS ECS with Fargate, using ECR for container images, RDS for PostgreSQL, Amazon MQ for RabbitMQ and CloudWatch for monitoring."
+        ]
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Alembic",
+        "RabbitMQ",
+        "Docker",
+        "GitHub Actions",
+        "AWS ECS",
+        "Fargate",
+        "ECR",
+        "RDS",
+        "Amazon MQ",
+        "CloudWatch"
+      ],
+      "repo": "https://github.com/Dhanush-67/Transaction-System"
+    },
+    {
+      "name": "LintMind",
+      "subtitle": "AI-powered developer tooling / Event-driven backend",
+      "description": "LintMind is an AI-powered GitHub App that brings contextual code reviews directly into developers' pull requests. It turns incoming GitHub events into targeted, validated inline feedback, helping developers identify potential issues without leaving their existing workflow.",
+      "details": [
+        [
+          "GitHub integration",
+          "Built an authenticated webhook pipeline using HMAC-SHA256 signature verification, GitHub App JWTs and short-lived installation tokens."
+        ],
+        [
+          "Context-aware review engine",
+          "Parsed unified diffs to isolate added lines and map findings to valid review locations. Integrated GitHub Models and structured response validation with Zod to reject invalid or invented file and line references."
+        ],
+        [
+          "Idempotency and traceability",
+          "Used PostgreSQL uniqueness constraints to prevent repeated processing of duplicate webhook deliveries, while persisting review runs, generated comments and lifecycle states through Prisma."
+        ],
+        [
+          "Deployment and quality",
+          "Deployed the Express service on Render with managed Neon PostgreSQL and automated 16 Vitest and Supertest checks through GitHub Actions."
+        ]
+      ],
+      "stack": [
+        "Node.js",
+        "JavaScript",
+        "Express",
+        "GitHub Apps",
+        "Octokit",
+        "GitHub Models",
+        "Zod",
+        "PostgreSQL",
+        "Prisma",
+        "Neon",
+        "Vitest",
+        "Supertest",
+        "GitHub Actions",
+        "Render"
+      ],
+      "repo": "https://github.com/Dhanush-67/LintMind"
+    },
+    {
+      "name": "Sherlock",
+      "subtitle": "AI-assisted fraud prevention / Hackathon project",
+      "description": "Built with my team at GenAI Genesis, Sherlock is a multimodal fraud-prevention prototype designed to help users recognize phishing and social-engineering threats before sharing sensitive information. It combines browser-based protection with AI-driven analysis of suspicious webpages and call transcripts to deliver actionable, explainable risk warnings.",
+      "details": [
+        [
+          "Proactive browser protection",
+          "A Manifest V3 Chrome extension scans webpages for sensitive inputs, presents contextual risk warnings and can lock or blur high-risk fields until the user acknowledges the warning."
+        ],
+        [
+          "AI-driven risk assessment",
+          "The system analyzes potential scam indicators such as suspicious domains, misleading page content and social-engineering language, returning structured explanations rather than opaque warnings."
+        ],
+        [
+          "Real-time transcript analysis",
+          "A Python Socket.IO engine uses a locally hosted Qwen language model to classify call transcripts and return structured decisions, risk scores, reasoning and suspicious phrases."
+        ],
+        [
+          "Cross-device prototype",
+          "The project includes Swift voice components and a reference mobile relay workflow for sharing scam-call alerts with the browser."
+        ]
+      ],
+      "stack": [
+        "Python",
+        "JavaScript",
+        "Swift",
+        "Chrome Extensions (Manifest V3)",
+        "Socket.IO",
+        "Hugging Face Transformers",
+        "Qwen",
+        "LLM APIs"
+      ],
+      "repo": "https://github.com/Dhanush-67/sherLock"
+    }
+  ],
+  "other": [
+    {
+      "name": "Smart Air",
+      "subtitle": "Native Android / Collaborative course project",
+      "description": "Built with a team for a university software development course, Smart Air is a native Android asthma-management application that connects children, parents and healthcare providers through role-specific experiences. The project combines guided symptom workflows, medication tracking, real-time alerts, health-data visualization and controlled data sharing using Firebase.",
+      "stack": [
+        "Java",
+        "Android",
+        "Firebase Authentication",
+        "Firestore",
+        "Realtime Database",
+        "Jira"
+      ],
+      "repo": "https://github.com/Dhanush-67/SMART-AIR"
+    },
+    {
+      "name": "Linux System Monitoring Tool",
+      "subtitle": "Systems programming / University coursework",
+      "description": "A concurrent command-line monitoring utility written in C that visualizes CPU utilization, memory consumption and active user sessions. It uses forked processes, inter-process communication through pipes, Linux system interfaces and signal handling to collect and display system telemetry.",
+      "stack": [
+        "C",
+        "Linux",
+        "POSIX",
+        "fork",
+        "pipes",
+        "/proc",
+        "signals",
+        "ANSI terminal rendering"
+      ],
+      "repo": "https://github.com/Dhanush-67/Improved-System-Monitoring-Tool"
+    }
+  ],
+  "profile": {
+    "name": "Dhanush Rai",
+    "role": "Software Developer",
+    "study": "Computer Science Student at the University of Toronto",
+    "intro": "I enjoy tackling complex engineering problems and turning ideas into reliable, useful software. My work spans production applications and resilient backend systems.",
+    "availability": "Open to software engineering internships and co-ops",
+    "about": [
+      "I'm Dhanush Rai, a Computer Science student at the University of Toronto and a software developer driven by curiosity and a desire to solve challenging engineering problems. I enjoy understanding how systems work, exploring different approaches and turning complex ideas into software that is dependable and useful.",
+      "My experience spans application development, backend systems, cloud infrastructure and AI-powered products. Rather than limiting myself to one specialization, I'm exploring different areas of software engineering and developing a strong foundation that allows me to adapt to new technologies and challenges.",
+      "I'm particularly interested in how AI can improve the way we engineer software, from optimizing development workflows to building intelligent applications and agent-based systems. I value taking ownership of my work, learning continuously and approaching unfamiliar problems with both curiosity and discipline."
+    ],
+    "degree": "Honours Bachelor of Science – Computer Science Specialist in Software Engineering",
+    "dates": "September 2024 – April 2028",
+    "email": "dhanushrai48@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/dhanush-rai",
+    "github": "https://github.com/Dhanush-67",
+    "resume": "dhanush_rai_resume_dec_2026.pdf",
+    "contact": "I'm open to software engineering internship and co-op opportunities. If you're looking for a curious, motivated developer who enjoys tackling challenging problems, I'd love to connect."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "dhanush-rai-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.js",
+    "test": "node --test"
+  }
+}
